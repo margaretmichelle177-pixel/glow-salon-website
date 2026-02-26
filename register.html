@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+</head>
+<body>
+
+<h1>Register</h1>
+
+<form onsubmit="registerUser(); return false;">
+    Username:<br>
+    <input type="text" id="username" required><br><br>
+
+    Password:<br>
+    <input type="password" id="password" required><br><br>
+
+    <input type="submit" value="Register">
+</form>
+
+<p id="message"></p>
+
+<script>
+function registerUser() {
+    var user = document.getElementById("username").value;
+    var pass = document.getElementById("password").value;
+
+    localStorage.setItem("username", user);
+    localStorage.setItem("password", pass);
+
+    document.getElementById("message").innerHTML = "Registration successful! You can now login.";
+}
+</script>
+
+</body>
+</html>
